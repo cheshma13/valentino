@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine for Nikoli</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #f6f1eb;
+      font-family: Arial, sans-serif;
+    }
+
+    #question {
+      position: absolute;
+      top: 20%;
+      width: 100%;
+      text-align: center;
+      font-size: 28px;
+      color: #3a2f2f;
+    }
+
+    button {
+      position: absolute;
+      padding: 12px 26px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background-color: #e8cfc4;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #yesBtn {
+      left: 35%;
+      top: 50%;
+    }
+
+    #noBtn {
+      left: 55%;
+      top: 50%;
+    }
+
+    canvas {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div id="question">იქნები თუ არა ჩემი ვალენტინი?</div>
+
+<button id="yesBtn">კი</button>
+<button id="noBtn">არა</button>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// ❌ "არა" ყოველთვის დარბის
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// ❤️ "კი" → მეორე გვერდი
+yesBtn.onclick = () => {
+  question.style.display = "none";
+  yesBtn.style.display = "none";
+  noBtn.style.display = "none";
+  canvas.style.display = "block";
+  drawBouquet();
+};
+
+// 🌸 ყვავილი სწორი ღეროთი
+function flower(x, y) {
+  // ღერო
+  ctx.strokeStyle = "#2f7d32";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x, y + 140);
+  ctx.stroke();
+
+  // ფოთლები
+  ctx.fillStyle = "#3fa34d";
+  ctx.beginPath();
+  ctx.ellipse(x - 25, y + 70, 28, 14, Math.PI / 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.ellipse(x + 25, y + 90, 28, 14, -Math.PI / 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // ფურცლები
+  ctx.fillStyle = "#d16ba5";
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath();
+    ctx.ellipse(
+      x + Math.cos(i * Math.PI / 3) * 22,
+      y + Math.sin(i * Math.PI / 3) * 22,
+      18,
+      32,
+      i,
+      0,
+      Math.PI * 2
+    );
+    ctx.fill();
+  }
+
+  // შუაგული
+  ctx.fillStyle = "#f7c948";
+  ctx.beginPath();
+  ctx.arc(x, y, 10, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// 💐 ბუკეტი
+function drawBouquet() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  flower(canvas.width / 2 - 90, canvas.height / 2 - 120);
+  flower(canvas.width / 2, canvas.height / 2 - 150);
+  flower(canvas.width / 2 + 90, canvas.height / 2 - 120);
+
+  ctx.fillStyle = "#3a2f2f";
+  ctx.font = "28px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("ნიკოლი,", canvas.width / 2, 80);
+  ctx.fillText("მართალია ეს ნამდვილი თაიგული არ არის მაგრამ რომ ჩამოხვალ ნამდვილსაც დაგახვედრებ ❤️❤️", canvas.width / 2, 120);
+}
+</script>
+
+</body>
+</html>
